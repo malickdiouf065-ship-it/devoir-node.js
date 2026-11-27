@@ -1,0 +1,1207 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Node.js | Serigne Malick Tall Diouf</title>
+
+<meta name="description" content="Projet pratique Node.js réalisé par Serigne Malick Tall Diouf dans le cadre de sa formation GoMyCode.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080b18;
+    --panel: #11162a;
+    --panel2: #171e35;
+    --purple: #8065ff;
+    --blue: #438bff;
+    --cyan: #45d9e8;
+    --text: #f4f6ff;
+    --muted: #a0aac3;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,24,.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Space Grotesk';
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 90px 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 20% 20%,#39236b66,transparent 45%),
+      radial-gradient(ellipse at 85% 65%,#14558b55,transparent 40%),
+      #080b18;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    color: #c2b6ff;
+    background: #8065ff20;
+    border: 1px solid #8065ff66;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(45px,8vw,85px);
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg,#987cff,#47b6ff,#45e3e2);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 22px auto;
+    font-size: 16px;
+}
+
+.student {
+    margin-top: 35px;
+    color: white;
+    font-weight: 700;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(120deg,#8065ff,#438bff);
+    box-shadow: 0 8px 30px #8065ff40;
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: white;
+    background: #ffffff08;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+/* CONTAINER */
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 60px 22px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title small {
+    color: var(--cyan);
+    letter-spacing: 2px;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+.section-title h2 {
+    font-family: 'Space Grotesk';
+    font-size: 36px;
+    margin-top: 8px;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-top: -35px;
+    position: relative;
+    z-index: 5;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat h3 {
+    font-size: 30px;
+    color: #9c8aff;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg,#151c35,#101527);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 27px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #8065ff88;
+    box-shadow: 0 15px 35px #0005;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #8065ff22;
+    border-radius: 13px;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* EXERCICES */
+
+.exercise {
+    margin-bottom: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.exercise-head {
+    padding: 27px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.exercise-number {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#8065ff,#438bff);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.exercise-head h3 {
+    font-size: 21px;
+}
+
+.exercise-head p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.exercise-body {
+    padding: 28px;
+}
+
+.exercise-body h4 {
+    margin: 22px 0 9px;
+    color: #b7a8ff;
+}
+
+.exercise-body p, .exercise-body li {
+    color: #b4bed3;
+    font-size: 14px;
+}
+
+.exercise-body ul {
+    padding-left: 22px;
+}
+
+.file {
+    display: inline-block;
+    background: #438bff20;
+    border: 1px solid #438bff55;
+    color: #91bdff;
+    border-radius: 7px;
+    padding: 5px 12px;
+    margin: 9px 0;
+    font-family: monospace;
+}
+
+/* CODE */
+
+.code-box {
+    margin-top: 13px;
+    background: #080d1b;
+    border: 1px solid #28334d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.code-top {
+    padding: 11px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #151d32;
+    color: #aebbd4;
+    font-size: 12px;
+}
+
+.dots {
+    display: flex;
+    gap: 5px;
+}
+
+.dots span {
+    height: 9px;
+    width: 9px;
+    border-radius: 50%;
+    background: #ff6b6b;
+}
+
+.dots span:nth-child(2) {
+    background: #ffd166;
+}
+
+.dots span:nth-child(3) {
+    background: #4ade80;
+}
+
+.copy-btn {
+    border: 1px solid #ffffff20;
+    background: #ffffff10;
+    color: white;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+}
+
+.copy-btn:hover {
+    background: #8065ff;
+}
+
+pre {
+    padding: 20px;
+    overflow-x: auto;
+    color: #b8e4ff;
+    font-size: 13px;
+    line-height: 1.9;
+    font-family: Consolas, monospace;
+    white-space: pre;
+}
+
+.note {
+    background: #438bff12;
+    border-left: 3px solid var(--blue);
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 18px;
+    color: #c6d7ff;
+    font-size: 13px;
+}
+
+.warning {
+    background: #ffb54712;
+    border-left: 3px solid #ffb547;
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 18px;
+    color: #ffe0aa;
+    font-size: 13px;
+}
+
+/* TERMINAL */
+
+.terminal {
+    background: #060a14;
+    border: 1px solid #34405b;
+    border-radius: 13px;
+    padding: 20px;
+    margin-top: 15px;
+    color: #67e8a5;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    overflow-x: auto;
+}
+
+.terminal span {
+    color: #8c9ab5;
+}
+
+/* CONCLUSION */
+
+.conclusion {
+    text-align: center;
+    padding: 55px 25px;
+    border-radius: 20px;
+    background: linear-gradient(120deg,#30205e,#123d66);
+    border: 1px solid #ffffff20;
+}
+
+.conclusion h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.conclusion p {
+    color: #d0d9f0;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050812;
+    border-top: 1px solid var(--border);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+footer h3 {
+    font-family: 'Space Grotesk';
+    font-size: 22px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.back-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    width: 45px;
+    height: 45px;
+    border: 0;
+    border-radius: 12px;
+    color: white;
+    background: #8065ff;
+    font-size: 20px;
+    box-shadow: 0 5px 20px #0005;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+    .nav-inner {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+
+@media(max-width:420px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .stat {
+        padding: 15px 8px;
+    }
+
+    .exercise-body {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+<div class="nav-inner">
+
+<a href="#" class="logo">MALICK<span>.DEV</span></a>
+
+<div class="nav-links">
+<a href="#accueil">Accueil</a>
+<a href="#apropos">Présentation</a>
+<a href="#exercices">Exercices</a>
+<a href="#installation">Installation</a>
+<a href="#conclusion">Conclusion</a>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="accueil">
+
+<div class="hero-content">
+
+<span class="tag">✦ PROJET PRATIQUE GOMYCODE ✦</span>
+
+<h1>
+MASTERING<br>
+<span class="gradient-text">NODE.JS</span>
+</h1>
+
+<p>
+Bienvenue dans mon espace de pratique Node.js.
+Découvrez les cinq exercices qui me permettent
+d'apprendre les bases du développement Backend
+avec JavaScript.
+</p>
+
+<div class="hero-buttons">
+<a href="#exercices" class="btn btn-primary">
+Découvrir les exercices →
+</a>
+
+<a href="#apropos" class="btn btn-secondary">
+À propos du projet
+</a>
+</div>
+
+<div class="student">
+✦ SERIGNE MALICK TALL DIOUF ✦
+</div>
+
+</div>
+</header>
+
+<!-- STATS -->
+
+<section class="container">
+
+<div class="stats">
+
+<div class="stat">
+<h3>05</h3>
+<p>Exercices pratiques</p>
+</div>
+
+<div class="stat">
+<h3>01</h3>
+<p>Technologie principale</p>
+</div>
+
+<div class="stat">
+<h3>02</h3>
+<p>Packages npm</p>
+</div>
+
+<div class="stat">
+<h3>2026</h3>
+<p>Année de formation</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PRESENTATION -->
+
+<section class="container" id="apropos">
+
+<div class="section-title">
+<small>MON PROJET</small>
+<h2>Présentation du devoir</h2>
+<p>Comprendre les fondamentaux de Node.js.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-icon">🚀</div>
+<h3>Qu'est-ce que Node.js ?</h3>
+<p>
+Node.js est un environnement d'exécution
+JavaScript qui permet d'exécuter du code
+JavaScript en dehors d'un navigateur.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">💻</div>
+<h3>Mon objectif</h3>
+<p>
+Apprendre à créer des programmes, des serveurs,
+manipuler les fichiers et utiliser des modules
+avec Node.js.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">📦</div>
+<h3>NPM</h3>
+<p>
+NPM permet d'installer et de gérer des packages
+JavaScript pour enrichir les applications Node.js.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🎯</div>
+<h3>Ma formation</h3>
+<p>
+Ces exercices sont réalisés dans le cadre
+de mon apprentissage du développement web
+chez GOMYCODE.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- INSTALLATION -->
+
+<section class="container" id="installation">
+
+<div class="section-title">
+<small>PRÉPARATION</small>
+<h2>Installation de Node.js</h2>
+<p>Préparer l'environnement de développement.</p>
+</div>
+
+<div class="exercise">
+<div class="exercise-head">
+<div class="exercise-number">01</div>
+<div>
+<h3>Installer Node.js</h3>
+<p>Configuration de l'environnement</p>
+</div>
+</div>
+
+<div class="exercise-body">
+
+<p>
+Télécharger Node.js depuis le site officiel,
+puis installer la version LTS.
+</p>
+
+<p>
+<a class="btn btn-primary" target="_blank"
+href="https://nodejs.org/">
+Télécharger Node.js ↗
+</a>
+</p>
+
+<h4>Vérifier l'installation</h4>
+
+<div class="code-box">
+<div class="code-top">
+<span>PowerShell / Terminal</span>
+</div>
+<pre>node -v
+npm -v</pre>
+</div>
+
+<div class="note">
+Si les numéros de version apparaissent,
+Node.js et NPM sont installés correctement.
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EXERCICES -->
+
+<section class="container" id="exercices">
+
+<div class="section-title">
+<small>MES TRAVAUX PRATIQUES</small>
+<h2>Les 5 exercices Node.js</h2>
+<p>Chaque exercice présente son objectif, son code et son résultat attendu.</p>
+</div>
+
+<!-- EXERCICE 1 -->
+
+<div class="exercise">
+
+<div class="exercise-head">
+<div class="exercise-number">01</div>
+<div>
+<h3>Hello World</h3>
+<p>Premier programme JavaScript avec Node.js</p>
+</div>
+</div>
+
+<div class="exercise-body">
+
+<p><strong>Objectif :</strong> afficher HELLO WORLD dans la console.</p>
+
+<h4>Nom du fichier</h4>
+<span class="file">hello-world.js</span>
+
+<h4>Code JavaScript</h4>
+
+<div class="code-box">
+<div class="code-top">
+<div class="dots"><span></span><span></span><span></span></div>
+<span>hello-world.js</span>
+<button class="copy-btn">Copier</button>
+</div>
+<pre><code>console.log("HELLO WORLD");</code></pre>
+</div>
+
+<h4>Exécution dans le terminal</h4>
+
+<div class="terminal">
+<span>PS C:\DEVOIR-NODEJS&gt;</span> node hello-world.js
+<br><br>
+HELLO WORLD
+</div>
+
+<div class="note">✓ Résultat : HELLO WORLD s'affiche dans la console.</div>
+
+</div>
+</div>
+
+<!-- EXERCICE 2 -->
+
+<div class="exercise">
+
+<div class="exercise-head">
+<div class="exercise-number">02</div>
+<div>
+<h3>Création d'un serveur HTTP</h3>
+<p>Créer un serveur sur le port 3000</p>
+</div>
+</div>
+
+<div class="exercise-body">
+
+<p>
+<strong>Objectif :</strong> créer un serveur Node.js
+qui répond avec un titre HTML lorsqu'un utilisateur
+accède à localhost:3000.
+</p>
+
+<h4>Nom du fichier</h4>
+<span class="file">server.js</span>
+
+<h4>Code JavaScript</h4>
+
+<div class="code-box">
+<div class="code-top">
+<div class="dots"><span></span><span></span><span></span></div>
+<span>server.js</span>
+<button class="copy-btn">Copier</button>
+</div>
+<pre><code>const http = require('http');
+
+const server = http.createServer((req, res) => {
+    res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8'
+    });
+
+    res.end('&lt;h1&gt;Hello Node!!!!&lt;/h1&gt;\n');
+});
+
+server.listen(3000, () => {
+    console.log('Serveur lancé sur le port 3000');
+});</code></pre>
+</div>
+
+<h4>Lancer le serveur</h4>
+
+<div class="terminal">
+node server.js
+<br><br>
+Serveur lancé sur le port 3000
+</div>
+
+<h4>Tester dans le navigateur</h4>
+
+<a href="http://localhost:3000" target="_blank"
+class="btn btn-primary">
+Ouvrir localhost:3000 ↗
+</a>
+
+<div class="note">
+✓ Résultat attendu : Hello Node!!!! s'affiche
+dans le navigateur. Garde le terminal ouvert
+pendant le test.
+</div>
+
+</div>
+</div>
+
+<!-- EXERCICE 3 -->
+
+<div class="exercise">
+
+<div class="exercise-head">
+<div class="exercise-number">03</div>
+<div>
+<h3>Gestion des fichiers</h3>
+<p>Utiliser le module File System</p>
+</div>
+</div>
+
+<div class="exercise-body">
+
+<p>
+<strong>Objectif :</strong> créer un fichier texte
+contenant Hello Node et lire son contenu.
+</p>
+
+<h4>Nom du fichier</h4>
+<span class="file">file-system.js</span>
+
+<h4>Code JavaScript</h4>
+
+<div class="code-box">
+<div class="code-top">
+<div class="dots"><span></span><span></span><span></span></div>
+<span>file-system.js</span>
+<button class="copy-btn">Copier</button>
+</div>
+<pre><code>const fs = require('fs');
+
+// Créer welcome.txt
+fs.writeFileSync('welcome.txt', 'Hello Node');
+
+// Lire le fichier créé
+fs.readFile('welcome.txt', 'utf8', (err, data) => {
+    if (err) {
+        console.log(err);
+        return;
+    }
+
+    console.log(data);
+});</code></pre>
+</div>
+
+<h4>Exécution</h4>
+
+<div class="terminal">
+node file-system.js
+<br><br>
+Hello Node
+</div>
+
+<div class="warning">
+Attention : l'énoncé contient une petite contradiction :
+il demande de créer welcome.txt puis de lire hello.txt.
+Ce programme lit welcome.txt, le fichier qui vient
+d'être créé. Si ton formateur exige hello.txt,
+remplace simplement le nom dans readFile par hello.txt
+et crée ce fichier au préalable.
+</div>
+
+</div>
+</div>
+
+<!-- EXERCICE 4 -->
+
+<div class="exercise">
+
+<div class="exercise-head">
+<div class="exercise-number">04</div>
+<div>
+<h3>Générateur de mots de passe</h3>
+<p>Utiliser le package generate-password</p>
+</div>
+</div>
+
+<div class="exercise-body">
+
+<p>
+<strong>Objectif :</strong> générer des mots de passe
+aléatoires et les afficher dans la console.
+</p>
+
+<h4>Installation du package</h4>
+
+<div class="code-box">
+<div class="code-top">Terminal</div>
+<pre><code>npm install generate-password</code></pre>
+</div>
+
+<h4>Nom du fichier</h4>
+<span class="file">password-generator.js</span>
+
+<h4>Code JavaScript</h4>
+
+<div class="code-box">
+<div class="code-top">
+<div class="dots"><span></span><span></span><span></span></div>
+<span>password-generator.js</span>
+<button class="copy-btn">Copier</button>
+</div>
+<pre><code>const generator = require('generate-password');
+
+function generatePassword() {
+
+    const password = generator.generate({
+        length: 12,
+        numbers: true,
+        symbols: true,
+        uppercase: true,
+        lowercase: true
+    });
+
+    console.log("Mot de passe :", password);
+}
+
+generatePassword();</code></pre>
+</div>
+
+<h4>Exécution</h4>
+
+<div class="terminal">
+node password-generator.js
+<br><br>
+Mot de passe : Exemple@1234
+</div>
+
+<div class="note">
+✓ Le programme génère un mot de passe aléatoire
+de 12 caractères. Le résultat change à chaque exécution.
+</div>
+
+</div>
+</div>
+
+<!-- EXERCICE 5 -->
+
+<div class="exercise">
+
+<div class="exercise-head">
+<div class="exercise-number">05</div>
+<div>
+<h3>Envoi d'un e-mail</h3>
+<p>Utiliser le package Nodemailer</p>
+</div>
+</div>
+
+<div class="exercise-body">
+
+<p>
+<strong>Objectif :</strong> envoyer un e-mail à sa
+propre adresse avec Node.js.
+</p>
+
+<h4>Installation</h4>
+
+<div class="code-box">
+<div class="code-top">Terminal</div>
+<pre><code>npm install nodemailer</code></pre>
+</div>
+
+<h4>Nom du fichier</h4>
+<span class="file">email-sender.js</span>
+
+<h4>Code JavaScript</h4>
+
+<div class="code-box">
+<div class="code-top">
+<div class="dots"><span></span><span></span><span></span></div>
+<span>email-sender.js</span>
+<button class="copy-btn">Copier</button>
+</div>
+<pre><code>const nodemailer = require('nodemailer');
+
+const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS
+    }
+});
+
+const mailOptions = {
+    from: process.env.EMAIL_USER,
+    to: process.env.EMAIL_USER,
+    subject: 'Mon premier email avec Node.js',
+    text: 'Hello Node ! Mon programme fonctionne.'
+};
+
+transporter.sendMail(mailOptions, (error, info) => {
+    if (error) {
+        console.log('Erreur :', error);
+    } else {
+        console.log('Email envoyé :', info.response);
+    }
+});</code></pre>
+</div>
+
+<h4>Configuration sécurisée dans PowerShell</h4>
+
+<div class="code-box">
+<div class="code-top">PowerShell</div>
+<pre><code>$env:EMAIL_USER="tonadresse@gmail.com"
+$env:EMAIL_PASS="TON_MOT_DE_PASSE_APPLICATION"
+
+node email-sender.js</code></pre>
+</div>
+
+<div class="warning">
+IMPORTANT : pour Gmail, utilise un mot de passe
+d'application Google si ton compte est éligible.
+Ne mets jamais ton mot de passe personnel directement
+dans le code. Ne publie pas tes identifiants sur GitHub.
+</div>
+
+<div class="note">
+✓ Résultat attendu : un e-mail envoyé à ta propre
+adresse Gmail avec le sujet « Mon premier email avec Node.js ».
+Cette étape nécessite une configuration Gmail valide
+et une connexion Internet.
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section class="container" id="conclusion">
+
+<div class="conclusion">
+
+<div style="font-size:45px;margin-bottom:15px;">🏆</div>
+
+<h2>Mission accomplie !</h2>
+
+<p>
+À travers ces cinq exercices, j'ai découvert
+les fonctionnalités fondamentales de Node.js.
+J'ai appris à exécuter JavaScript, créer un serveur,
+manipuler les fichiers, générer des mots de passe
+et envoyer des e-mails.
+</p>
+
+<br>
+
+<h3>MERCI POUR VOTRE ATTENTION !</h3>
+
+<p style="margin-top:15px;font-weight:700;color:white;">
+SERIGNE MALICK TALL DIOUF
+</p>
+
+<p>GOMYCODE • Développement Web</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>MALICK<span style="color:#8065ff">.DEV</span></h3>
+
+<p>Mon apprentissage du développement Backend avec Node.js.</p>
+
+<p>Réalisé par Serigne Malick Tall Diouf</p>
+
+<p style="margin-top:20px;">
+© 2026 - Tous droits réservés
+</p>
+
+</footer>
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+↑
+</button>
+
+<script>
+// Copier les codes avec les boutons
+document.querySelectorAll('.copy-btn').forEach(button => {
+
+    button.addEventListener('click', async () => {
+
+        const code = button.closest('.code-box')
+            .querySelector('code').innerText;
+
+        try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = 'Copié ✓';
+            setTimeout(() => {
+                button.textContent = 'Copier';
+            }, 2000);
+        } catch (error) {
+            button.textContent = 'Copie impossible';
+        }
+
+    });
+
+});
+
+// Animation d'apparition des exercices
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.exercise, .card').forEach(item => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(20px)';
+    item.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(item);
+});
+</script>
+
+</body>
+</html>
